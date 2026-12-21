@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import math
 import re
+import runpy
 from pathlib import Path
 
 import pandas as pd
@@ -447,6 +448,9 @@ def main() -> int:
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     args = parser.parse_args()
     manuscript = args.manuscript.read_text(encoding="utf-8")
+    if r"\label{tab:zonal_concentration_summary}" in manuscript:
+        runpy.run_path(str(PACKAGE_ROOT / "scripts" / "verify_energy_economics_manuscript.py"), run_name="__main__")
+        return 0
     results_dir = args.results_dir.resolve()
     tables_dir = results_dir / "tables"
     figures_dir = results_dir / "figures"

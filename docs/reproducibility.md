@@ -1,5 +1,45 @@
 # Reproducibility protocol
 
+## Maintenance release 1.1.1
+
+The reference manifest retains the v1.1.0 scientific inputs and outputs. The
+software records describe the maintenance release. Git checkouts must preserve
+LF line endings for byte-identical software checks, for example use
+`git -c core.autocrlf=false clone <repository-url>`.
+
+The 2015–2024 backtest requires GME prices, annual Terna capacity and
+production, the normalized Copernicus wind CSV from the companion dataset and
+the 2024 ISTAT boundary layer for maps. The 2024 preprocessing baseline also
+requires the Terna wind forecast. Reproducing Copernicus normalization from
+scratch additionally requires the original CDS ZIP archives and Natural Earth
+Admin-1 5.1.1. These provenance archives are not required when using the
+archived normalized CSV.
+
+The ten public GME annual statistical archives can be converted into the input
+layout using `scripts/prepare_gme_statistical_inputs.py`. Download Anno2015.zip
+through Anno2024.zip into one directory, then run:
+
+```powershell
+python -X utf8 scripts/prepare_gme_statistical_inputs.py `
+  --package-root . --archives-dir path/to/gme-archives --output-dir data/raw/xlsx
+```
+
+The converter rounds nominal prices to cents with decimal ROUND_HALF_UP. It
+reproduces all 561,096 archived input price values, but the generated XLSX
+files have different SHA-256 values from the original GME exports. Treat them
+as numerically equivalent input, not byte-identical input.
+
+Terna's current 2024 forecast differs from the frozen snapshot and changes
+the 2024 preprocessing outputs. The historical backtest uses the normalized
+Copernicus hourly profile and annual Terna capacity and production; it does not
+use the forecast. Reordered or revised provider data can cause byte-level
+differences. Record the download date and compare actual values separately.
+
+The historical runner now generates all twelve archived figures, including
+both Sharpe maps. The original 2026-09-16 manifest recorded the v1.0.0 hash of
+`tests/test_package_manifest.py`; its software hash is corrected for this
+maintenance version. Reference hashes for inputs and outputs are unchanged.
+
 This document describes the complete local workflow for rebuilding the
 preprocessing baseline and the historical CfD backtest.
 
@@ -87,7 +127,7 @@ python -X utf8 scripts/verify_reproduction.py
 ```
 
 The verifier covers all runtime inputs, all 21 preprocessing outputs, and all
-28 historical-backtest outputs. A mismatch is a failed reproduction even when
+40 historical-backtest outputs. A mismatch is a failed reproduction even when
 the pipeline itself exits successfully.
 
 If the manuscript source is available, run:
@@ -97,10 +137,10 @@ python -X utf8 scripts/verify_manuscript_consistency.py `
   --manuscript path/to/main.tex
 ```
 
-This checks the eight referenced figures, calibration and technology-selection
-tables, all 20 regional Value Factor rows, all 80 regional map-source rows,
-the complete regional-results appendix, distribution statistics, robustness
-flows, and the main numerical claims.
+For the Energy Economics revision this checks ten referenced figures,
+calibration, technology selection, proxy validation, concentration,
+public settlements, regional outcomes, distribution statistics, and the
+volume-limit appendix. The earlier manuscript layout remains supported.
 
 ## 4. Reproducibility notes
 
@@ -128,7 +168,5 @@ redistribution. After reproducing the outputs, build the separate data record:
 python -X utf8 scripts/build_zenodo_data_deposit.py
 ```
 
-Upload the generated files under `release/zenodo-data-v1.0.0/` to a Zenodo
-dataset record, publish it, then add its DOI to `.zenodo.json`,
-`CITATION.cff`, and the manuscript Data Availability section before creating
-the final GitHub release.
+The published dataset is DOI `10.5281/zenodo.22790673`. The maintenance release
+uses this existing scientific dataset and does not require a replacement.

@@ -1,5 +1,9 @@
 # Italian Electricity Market CfD Backtest
 
+Maintenance release 1.1.1 retains the scientific reference dataset and output
+hashes of v1.1.0. See the updated reproduction protocol and audit for the
+distinction between frozen inputs and currently available provider downloads.
+
 Reproducible code package for the historical Italian wind CfD comparison
 covering 2015--2024 and the validated 2024 preprocessing baseline.
 

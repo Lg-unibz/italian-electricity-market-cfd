@@ -1,5 +1,29 @@
 # Reproduction audit
 
+## Maintenance verification, 21 December 2026
+
+The original v1.1.0 output records remain the reference. A clean Windows
+Python 3.14 environment installed the locked dependencies and passed the
+offline tests. The corrected Energy Economics manuscript passed 297 checks
+against the regenerated reference tables and ten manuscript figures. The
+software manifest corrects the packaging-test hash that had been recorded
+from v1.0.0 and records the maintenance changes to the runner and verifier.
+
+The 1.1.1 runner regenerated 28 historical tables and 12 figures. All 40
+historical files and all 21 preprocessing files matched the frozen SHA-256
+reference with the original inputs and reference environment.
+
+An independent acquisition of the public GME annual statistical archives
+reproduced all 561,096 nominal input prices after decimal ROUND_HALF_UP to
+cents. The workbook files differ at the byte level. The refreshed 2024 Terna
+forecast changed 57 selected values and 14 preprocessing outputs. It is not
+used by the historical CfD backtest. The historical results obtained with
+current provider inputs matched 31 of 40 archived files byte-for-byte; the
+other nine CSVs differed only by floating-point amounts up to 9.54e-7 in
+their respective units. All twelve historical figures matched byte-for-byte.
+
+The original audit below describes the earlier v1.0.0 run and its scope.
+
 Audit date: 2026-07-28
 
 Reference environment:

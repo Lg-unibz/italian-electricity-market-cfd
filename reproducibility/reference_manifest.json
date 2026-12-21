@@ -33,8 +33,8 @@
     },
     {
       "path": "src/cfd_analysis/historical_backtest.py",
-      "size_bytes": 49945,
-      "sha256": "7e3ca4fc9f6a18cb79700888bc709f52206e2df9b4af630f3d9ddc087c83ed09"
+      "size_bytes": 50453,
+      "sha256": "2102afa502d72d125f9e8b49df6bfab8ad1d1d121d08f313ea589984463120ba"
     },
     {
       "path": "src/cfd_analysis/historical_inputs.py",
@@ -153,8 +153,8 @@
     },
     {
       "path": "scripts/verify_manuscript_consistency.py",
-      "size_bytes": 16573,
-      "sha256": "c5292e480ee1edc99b60b3393c861aed045f6e1ac11a52a9f88cbba7bb9c8666"
+      "size_bytes": 16785,
+      "sha256": "a95278553f490df45c0cfdbb0457bf7eba46961d530529d3a5215911da4ddcb9"
     },
     {
       "path": "scripts/verify_reproduction.py",
@@ -169,7 +169,7 @@
     {
       "path": "tests/test_package_manifest.py",
       "size_bytes": 2072,
-      "sha256": "0ffdc843ed3b119d624546d6ff0354409a169fd8db6ca2f2fe8b4bf4fecd27f2"
+      "sha256": "9b99593b65fc53b97dbf2ff57b6bbd60a21ce4f8a8979b8954143a0f27f4a957"
     },
     {
       "path": "requirements.txt",
@@ -184,12 +184,22 @@
     {
       "path": "pyproject.toml",
       "size_bytes": 547,
-      "sha256": "472234d6e094bd0ef3a7f711321404311e6c450bc0d00914b89a5f97eaa46480"
+      "sha256": "2a7a5aba05d8cb4a94f1d0f4b0f73996b8c5668ae36e5f74f094dd53d3c90ba4"
     },
     {
       "path": ".python-version",
       "size_bytes": 7,
       "sha256": "a3c1031631e89bddd65ef22311f8268e239bee1939a1d9a033e834d4540b4ad9"
+    },
+    {
+      "path": "scripts/prepare_gme_statistical_inputs.py",
+      "size_bytes": 5531,
+      "sha256": "076183cda7eca47ab3cad1d325ebde8e9ed8cf9387f159af85f8737d044bab9d"
+    },
+    {
+      "path": "scripts/verify_energy_economics_manuscript.py",
+      "size_bytes": 9022,
+      "sha256": "d3dd2db73bacea7f5cc3c4441afef9feef6d8df4d27e4bc653d83208c6fc8d5c"
     }
   ],
   "runtime_inputs": [

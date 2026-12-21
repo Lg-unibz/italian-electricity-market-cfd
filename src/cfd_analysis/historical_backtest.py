@@ -1106,6 +1106,15 @@ def _plot_regional_results(
             cfd_p50,
         ),
         (
+            "producer_sharpe_ratio",
+            "plasma",
+            "Sharpe Ratio [mean annual revenue / annual SD]",
+            "cfd_comparison_sharpe_ratio_k_p50.png",
+            False,
+            "log",
+            cfd_p50,
+        ),
+        (
             "mean_annual_net_public_cost_real_2024_eur_per_mw",
             "RdBu_r",
             "Mean annual net public cost [kEUR/MW-year, real 2024]",
@@ -1130,6 +1139,15 @@ def _plot_regional_results(
             "cfd_comparison_revenue_sd_k_p25.png",
             False,
             "linear",
+            cfd_p25,
+        ),
+        (
+            "producer_sharpe_ratio",
+            "plasma",
+            "Sharpe Ratio [mean annual revenue / annual SD]",
+            "cfd_comparison_sharpe_ratio_k_p25.png",
+            False,
+            "log",
             cfd_p25,
         ),
         (
